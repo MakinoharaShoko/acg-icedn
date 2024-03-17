@@ -1770,7 +1770,7 @@ export class HttpClient<SecurityDataType = unknown> {
 
 /**
  * @title Bangumi API
- * @version 2023-05-3
+ * @version 2024-01-30
  * @baseUrl https://api.bgm.tv
  * @contact Bangumi API (https://github.com/bangumi/api/)
  *
