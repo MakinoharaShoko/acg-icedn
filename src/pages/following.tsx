@@ -62,7 +62,7 @@ export default function Following() {
     return colors[weekday];
   }
 
-  function isToday(weekday:number) {
+  function isToday(weekday: number) {
     return (weekday + 1) % 7 === new Date().getDay();
   }
 
@@ -82,11 +82,11 @@ export default function Following() {
             <div className={s.day} key={day}>
               <div className={s.wkd}>
                 <h3 style={{color: getWeekdayColor(day)}}>{getDayName(day)}</h3>
-                {isToday(day)&&<div className={s.today}>Today</div>}
+                {isToday(day) && <div className={s.today}>Today</div>}
               </div>
               <div className={s.dayFlex}>
-              {subjects.map((subject) => (
-                  <Link href={`https://bgm.tv/subject/${subject.subject?.id}`}>
+                {subjects.map((subject) => (
+                  <Link key={subject.subject?.id ?? 'id'} href={`https://bgm.tv/subject/${subject.subject?.id}`}>
                     <div className={s.item} key={subject.subject_id}
                          style={{backgroundImage: `url("${subject.subject?.images.common}")`}}>
                       <div className={s.in}>
