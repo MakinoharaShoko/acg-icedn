@@ -4,6 +4,7 @@ import {useState} from "react";
 import s from './following.module.scss'
 import {SubjectCollectionType, SubjectType, UserSubjectCollection} from "@/api/Api";
 import {useRouter} from "next/router";
+import Link from "next/link";
 
 export default function Following() {
   const [inputValue, setInputValue] = useState('');
@@ -47,27 +48,60 @@ export default function Following() {
     return days[day];
   }
 
+  const getWeekdayColor = (weekday: number) => {
+    const colors = [
+      '#B54434',
+      '#006284',
+      '#00AA90',
+      '#AF5F3C',
+      '#305A56',
+      '#005CAF',
+      '#6F3381'
+    ]
+
+    return colors[weekday];
+  }
+
+  function isToday(weekday:number) {
+    return (weekday + 1) % 7 === new Date().getDay();
+  }
 
   return (
     <div>
+      {/*<div>*/}
+      {/*  <input type="text" value={inputValue} onChange={(e) => setInputValue(e.target.value)}*/}
+      {/*         placeholder="Enter username"/>*/}
+      {/*  <button onClick={handleSubmit}>Confirm</button>*/}
+      {/*</div>*/}
       <div>
-        <input type="text" value={inputValue} onChange={(e) => setInputValue(e.target.value)}
-               placeholder="Enter username"/>
-        <button onClick={handleSubmit}>Confirm</button>
-      </div>
-      <div>
-        Following
-        {groupedByDay.map((subjects, day) => subjects.length > 0 && (
-          <div className={s.day} key={day}>
-            <h3>{getDayName(day)}</h3>
-            {subjects.map((subject) => (
-              <div key={subject.subject_id}>
-                <h4>{subject!.subject!.name}</h4>
-                <p>{`Progress: ${subject.ep_status}/${subject!.subject!.eps}`}</p>
+        <div className={s.fl}>
+          Following
+        </div>
+        <div className={s.all}>
+          {groupedByDay.map((subjects, day) => subjects.length > 0 && (
+            <div className={s.day} key={day}>
+              <div className={s.wkd}>
+                <h3 style={{color: getWeekdayColor(day)}}>{getDayName(day)}</h3>
+                {isToday(day)&&<div className={s.today}>Today</div>}
               </div>
-            ))}
-          </div>
-        ))}
+              <div className={s.dayFlex}>
+              {subjects.map((subject) => (
+                  <Link href={`https://bgm.tv/subject/${subject.subject?.id}`}>
+                    <div className={s.item} key={subject.subject_id}
+                         style={{backgroundImage: `url("${subject.subject?.images.common}")`}}>
+                      <div className={s.in}>
+                        <p className={s.process}>{`${subject.ep_status} / ${subject!.subject!.eps}`}</p>
+                        <h4 className={s.heading}>{subject!.subject!.name}</h4>
+                        <div>{subject!.subject!.name_cn}</div>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
       </div>
     </div>
   );

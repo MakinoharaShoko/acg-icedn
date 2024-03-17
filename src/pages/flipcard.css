@@ -2,9 +2,11 @@
     perspective: 1000px;
     width: 450px;
     height: 50px;
-    margin: 1px 2px;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
     cursor: pointer;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 5px 0 0 5px;
 }
 
 .flip-card-inner {
@@ -31,7 +33,6 @@
 
 .flip-card-front {
     z-index: 2;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.8);
 }
 
 .flip-card-back {
