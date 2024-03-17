@@ -22,7 +22,11 @@ export default function Following() {
 
   const username = (router.query['userName']?.toString()) ?? ''
   const followingResp = useSWR(username !== '' ? `my-following-${username}` : null, async () => {
-    const resp = await api.v0.getUserCollectionsByUsername(username, {limit: 100, subject_type: SubjectType.Anime});
+    const resp = await api.v0.getUserCollectionsByUsername(username, {
+      limit: 100,
+      subject_type: SubjectType.Anime,
+      type: SubjectCollectionType.Doing
+    });
     return resp.data;
   })
 
@@ -34,7 +38,7 @@ export default function Following() {
   // 过滤并分组数据
   const groupedByDay: Array<Array<UserSubjectCollection>> = new Array(7).fill(null).map(() => []);
 
-  (followingResp?.data?.data ?? []).filter(e => e.type === SubjectCollectionType.Doing).forEach(e => {
+  (followingResp?.data?.data ?? []).forEach(e => {
     const day = new Date(e.subject!.date!).getDay(); // Convert air_date to day of the week
     groupedByDay[day].push(e); // Push into the correct day's array
   });
