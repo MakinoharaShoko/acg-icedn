@@ -1,29 +1,34 @@
-import Head from 'next/head'
-import FlipCard from "@/components/FlipCard";
+import {FormEvent, useEffect, useState} from "react";
 import useSWR from "swr";
-import {api} from "@/api";
-import s from './index.module.css'
+import FlipCard from "@/components/FlipCard";
 import Button from "@/components/Button";
-import Link from "next/link";
-import {useState} from "react";
+import {UserHistoryChips} from "@/components/UserHistoryChips";
+import {api} from "@/api";
+import {useAppRoute} from "@/lib/router";
+import {getUserHistory, removeUserHistory, saveUserHistory} from "@/lib/userHistory";
+import s from './index.module.css';
 
 export default function Index() {
+  const {navigate} = useAppRoute();
+  const [userName, setUserName] = useState('');
+  const [historyUsers, setHistoryUsers] = useState<string[]>([]);
 
-  const {data} = useSWR('bgm-cal', async () => {
-      const resp = await api.calendar.getCalendar()
-      return resp.data
-    }
-  )
+  useEffect(() => {
+    document.title = 'ICEDN-ACG';
+    setHistoryUsers(getUserHistory());
+  }, []);
+
+  const {data, isLoading} = useSWR('bgm-cal', async () => {
+    const resp = await api.calendar.getCalendar();
+    return resp.data;
+  });
 
   function getChineseDayOfWeek(day: number): string {
-    // 定义一个数组，包含星期一至星期日的中文名称
     const daysInChinese = ['一', '二', '三', '四', '五', '六', '日'];
-
-    // 检查输入是否在1-7范围内
     if (day >= 1 && day <= 7) {
       return `星期${daysInChinese[day - 1]}`;
     } else {
-      return '输入无效';  // 返回这个字符串作为无效输入的标识
+      return '输入无效';
     }
   }
 
@@ -50,7 +55,7 @@ export default function Index() {
     }
     // 无效评分
     else {
-      return '#FFFFFF'; // 返回白色作为无效评分
+      return '#FFFFFF';
     }
   }
 
@@ -58,95 +63,140 @@ export default function Index() {
     const colors = [
       '#D7C4BB',
       '#7DB9DE',
-      '#A5DEE4EE',
+      '#A5DEE4',
       '#FAD689',
       '#A8D8B9',
-      '#005CAF70',
-      '#8F77B552'
-    ]
+      '#005CAF',
+      '#8F77B5'
+    ];
 
     return colors[weekday - 1];
-  }
+  };
+
+  const goFollowing = (targetUser: string) => {
+    const trimmed = targetUser.trim();
+    if (!trimmed) return;
+    setHistoryUsers(saveUserHistory(trimmed));
+    navigate(`/following?userName=${encodeURIComponent(trimmed)}`);
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    goFollowing(userName);
+  };
+
+  const handleRemoveHistory = (target: string) => {
+    setHistoryUsers(removeUserHistory(target));
+  };
 
   const RECOMMEND_LINE = 7.5;
 
   const days = data?.map(weekday => {
+    const filtered = weekday?.items?.filter(e => (e?.rating?.total ?? 0) > 30) ?? [];
+    const animes = filtered.map(anime => {
+      const colorUp = (anime?.rating?.score ?? 0) >= RECOMMEND_LINE ? '#24936E' : undefined;
+      const colorDn = (anime?.rating?.score ?? 0) >= RECOMMEND_LINE ? 'rgba(36,147,110,0.2)' : undefined;
 
-    const animes = weekday?.items?.filter(e => {
-      return (e?.rating?.total ?? 0) > 30
-    }).map(anime => {
-
-      const colorUp = (anime?.rating?.score ?? 0) >= RECOMMEND_LINE ? '#24936E' : undefined
-      const colorDn = (anime?.rating?.score ?? 0) >= RECOMMEND_LINE ? 'rgba(36,147,110,0.2)' : undefined
-
-      const front = <div className={s.anime}>
-        <img alt={'img'} className={s.img} src={anime.images?.common}/>
-        <div className={s.info1}>
-          <div className={s.info1c}
-               style={{borderBottom: '1px dashed rgba(255,255,255,0.8)'}}>{getChineseDayOfWeek(anime.air_weekday ?? 0)}</div>
-          <div className={s.info1c}>{anime.air_date}</div>
-          <div className={s.info1c}
-               style={{backgroundColor: getColorByRating(anime.rating?.score ?? -1)}}>{anime.rating?.score}</div>
-        </div>
-        <div className={s.info2}>
-          <div className={s.info2cu} style={{backgroundColor: colorUp}}>{anime.name}</div>
-          <div className={s.info2cd} style={{backgroundColor: colorDn}}>{anime.name_cn}</div>
-        </div>
-      </div>
-
-      const back = <div className={s.anime}
-                        style={{backgroundColor: colorUp ?? '#FAD689', flexDirection: 'column'}}>
-        <div className={s.info1cb}>
-          {anime.name}
-        </div>
-        <div className={s.info1cbd}>
-          <a href={anime.url} target={'_blank'} rel="noreferrer">
-            <Button onClick={() => {
-            }}>Bangumi</Button>
-          </a>
-          <a href={`https://mikanani.me/Home/Search?searchstr=${anime.name_cn !== '' ? anime.name_cn : anime.name}`}
-             target={'_blank'} rel="noreferrer">
-            <Button onClick={() => {
-            }}>Mikan</Button>
-          </a>
-        </div>
-      </div>
-
-      return <FlipCard key={anime.id} front={front} back={back}/>
-    })
-
-    return <div key={weekday.weekday?.id} style={{backgroundColor: getWeekdayColor(weekday.weekday?.id ?? 1)}}
-                className={s.day}>
-      <div className={s.dayText}>{weekday?.weekday?.cn}</div>
-      <div className={s.animes}>
-        {animes}
-      </div>
-    </div>
-  })
-
-  const [userName, setUserName] = useState('')
-
-  return (
-    <>
-      <Head>
-        <title>{`ICEDN-ACG`}</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="icon" href="/favicon.ico"/>
-      </Head>
-      <main>
-        <div className={s.userCard}>
-          <div className={s.inputDescText}>输入用户名</div>
-          <div className={s.userCardFl}>
-            <input className={s.microsoftStyleInput} value={userName} onChange={(e) => setUserName(e.target.value)}/>
-            <Link href={`/following?userName=${userName}`}>
-              <button className={s.msb}>
-                我想要查看我的追番
-              </button>
-            </Link>
+      const front = (
+        <div className={s.anime}>
+          <img alt={'img'} className={s.img} src={anime.images?.common}/>
+          <div className={s.info1}>
+            <div
+              className={s.info1c}
+              style={{borderBottom: '1px dashed rgba(255,255,255,0.8)'}}
+            >
+              {getChineseDayOfWeek(anime.air_weekday ?? 0)}
+            </div>
+            <div className={s.info1c}>{anime.air_date}</div>
+            <div
+              className={s.info1c}
+              style={{backgroundColor: getColorByRating(anime.rating?.score ?? -1)}}
+            >
+              {anime.rating?.score}
+            </div>
+          </div>
+          <div className={s.info2}>
+            <div className={s.info2cu} style={{backgroundColor: colorUp}}>{anime.name}</div>
+            <div className={s.info2cd} style={{backgroundColor: colorDn}}>{anime.name_cn}</div>
           </div>
         </div>
-        {days}
-      </main>
-    </>
-  )
+      );
+
+      const back = (
+        <div
+          className={s.anime}
+          style={{backgroundColor: colorUp ?? '#FAD689', flexDirection: 'column'}}
+        >
+          <div className={s.info1cb}>
+            {anime.name}
+          </div>
+          <div className={s.info1cbd} onClick={(e) => e.stopPropagation()}>
+            <a href={anime.url} target={'_blank'} rel="noreferrer">
+              <Button onClick={() => {}}>Bangumi</Button>
+            </a>
+            <a
+              href={`https://mikanani.me/Home/Search?searchstr=${anime.name_cn !== '' ? anime.name_cn : anime.name}`}
+              target={'_blank'}
+              rel="noreferrer"
+            >
+              <Button onClick={() => {}}>Mikan</Button>
+            </a>
+          </div>
+        </div>
+      );
+
+      return <FlipCard key={anime.id} front={front} back={back}/>;
+    });
+
+    const accent = getWeekdayColor(weekday.weekday?.id ?? 1);
+    return (
+      <section key={weekday.weekday?.id} className={s.day}>
+        <div className={s.dayHeader}>
+          <span className={s.dayDot} style={{backgroundColor: accent}} aria-hidden="true"/>
+          <h2 className={s.dayText}>{weekday?.weekday?.cn}</h2>
+          <span className={s.dayCount}>{filtered.length} 部</span>
+        </div>
+        <div className={s.animes} style={{borderTopColor: accent}}>
+          {animes}
+        </div>
+      </section>
+    );
+  });
+
+  return (
+    <main className={s.page}>
+        <section className={s.userCard} aria-label="查看个人追番">
+          <form className={s.userCardFl} onSubmit={handleSubmit}>
+            <div className={s.inputWrap}>
+              <svg viewBox="0 0 16 16" fill="none" className={s.inputIcon} aria-hidden="true">
+                <circle cx="8" cy="5.5" r="2.75" stroke="currentColor" strokeWidth="1.4"/>
+                <path d="M3.2 13.2C3.8 10.9 5.7 9.6 8 9.6C10.3 9.6 12.2 10.9 12.8 13.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
+              </svg>
+              <input
+                className={s.userInput}
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                placeholder="输入 Bangumi 用户名查看追番"
+                aria-label="Bangumi 用户名"
+              />
+            </div>
+            <button type="submit" className={s.submitBtn} disabled={!userName.trim()}>
+              查看追番
+            </button>
+          </form>
+
+          <UserHistoryChips
+            users={historyUsers}
+            onSelect={goFollowing}
+            onRemove={handleRemoveHistory}
+          />
+        </section>
+
+        {isLoading ? (
+          <div className={s.loadingState}>正在获取本季每日放送…</div>
+        ) : (
+          <div className={s.daysList}>{days}</div>
+        )}
+    </main>
+  );
 }

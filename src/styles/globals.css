@@ -1,34 +1,81 @@
-main {
-    height: 100%;
+:root {
+  --apple-font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --apple-text-primary: #1d1d1f;
+  --apple-text-secondary: #6e6e73;
+  --apple-text-tertiary: #8e8e93;
+  --apple-accent: #0071e3;
+  --apple-divider: rgba(15, 23, 42, 0.08);
+  --apple-surface: rgba(255, 255, 255, 0.78);
+  --apple-surface-strong: rgba(255, 255, 255, 0.92);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+html,
+body {
+  font-family: var(--apple-font-sans);
+  color: var(--apple-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
 }
 
 body {
-    height: calc(100vh - var(--vh-offset, 0px));
-    min-height: calc(100vh - var(--vh-offset, 0px)) !important;
-    overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
-#__next {
-    height: calc(100vh - var(--vh-offset, 0px));
+#root {
+  height: 100%;
+}
+
+main {
+  min-height: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 ::-webkit-scrollbar {
-    width: 8px;
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(170, 170, 170, 0.5);
-    border-radius: 5px;
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 999px;
 }
 
-* {
-    transition: all 0.33s;
-    box-sizing: border-box;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.3);
 }
-
-/* 清除 a 标签默认的样式 */
-a {
-    text-decoration: none;  /* 移除下划线 */
-    color: inherit;         /* 使用父元素的字体颜色 */
-}
-

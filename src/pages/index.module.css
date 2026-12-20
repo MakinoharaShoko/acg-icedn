@@ -1,179 +1,251 @@
-.item {
-    user-select: none;
-    /*height: 100px;*/
-    /*max-height: 150px;*/
-    width: 500px;
-    display: flex;
-    /*flex-flow: column;*/
-    margin: 5px 5px 0 5px;
-    color: white;
-    transition: background-color 0.33s;
-    cursor: pointer;
-    padding: 10px 10px 10px 10px;
-    border-radius: 5px;
+.page {
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.item:hover {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(3px);
+/* 顶部个人追番查询玻璃卡片 */
+.userCard {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.92),
+    0 12px 32px rgba(15, 23, 42, 0.08),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.itemTitle {
-    flex: 1;
-    overflow: hidden;
-    padding: 0 10px 0 10px;
-    font-size: 14px;
-    text-overflow: ellipsis;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 1);
+.userCardFl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.img {
-    height: 100%;
-    width: 30%;
-    object-fit: cover;
+.inputWrap {
+  flex: 1;
+  min-width: 220px;
+  max-width: 380px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: rgba(242, 242, 247, 0.85);
+  box-shadow:
+    inset 0 0.5px 1px rgba(15, 23, 42, 0.06),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--apple-text-tertiary);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
+.inputWrap:focus-within {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(0, 113, 227, 0.18),
+    0 0 0 0.5px rgba(0, 113, 227, 0.45);
+}
+
+.inputIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.userInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--apple-text-primary);
+}
+
+.userInput::placeholder {
+  color: var(--apple-text-tertiary);
+}
+
+.submitBtn {
+  height: 38px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.14s ease, opacity 0.15s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #333336;
+}
+
+.submitBtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.submitBtn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.loadingState {
+  padding: 64px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--apple-text-secondary);
+}
+
+.daysList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 现代圆角玻璃星期分组容器，稳妥衬托原味航空管制风格番剧卡片 */
 .day {
-    padding: 10px;
-    border-radius: 5px;
-    margin: 15px 10px 0 10px;
+  padding: 16px 18px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px rgba(15, 23, 42, 0.07),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+}
+
+.dayHeader {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.dayDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
 }
 
 .dayText {
-    flex-shrink: 0;
-    width: 100px;
-    font-size: 150%;
-    padding-left: 5px;
-    margin-bottom: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--apple-text-primary);
+}
+
+.dayCount {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--apple-text-tertiary);
 }
 
 .animes {
-    display: flex;
-    flex-wrap: wrap;
-    padding: 10px;
-    background: rgba(255,255,255,0.5);
-    border-radius: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px 8px 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 2px solid transparent;
+  border-radius: 12px;
+}
+
+/* 以下严格保留原有航空管制进程单风格番剧卡片样式 */
+.img {
+  height: 100%;
+  width: 30%;
+  object-fit: cover;
 }
 
 .anime {
-    height: 100%;
-    width: 100%;
-    display: flex;
+  height: 100%;
+  width: 100%;
+  display: flex;
 }
 
 .info1 {
-    width: 20%;
+  width: 20%;
 }
 
 .info1c {
-    font-size: 12px;
-    background: rgba(0, 0, 0, 0.7);
-    color: white;
-    height: 33.33%;
-    padding: 0 0 0 5px;
-    overflow: hidden;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  height: 33.33%;
+  padding: 0 0 0 5px;
+  overflow: hidden;
 }
 
 .info2 {
-    width: 50%;
+  width: 50%;
 }
 
 .info2cu {
-    font-size: 20px;
-    padding: 0 0 0 5px;
-    background: #FAD689;
-    color: #0F0F0F;
-    height: 66.66%;
-    overflow: hidden;
-    width: 100%;
-    text-overflow: ellipsis;
-    text-wrap: none;
-    white-space: nowrap;
+  font-size: 20px;
+  padding: 0 0 0 5px;
+  background: #FAD689;
+  color: #0F0F0F;
+  height: 66.66%;
+  overflow: hidden;
+  width: 100%;
+  text-overflow: ellipsis;
+  text-wrap: none;
+  white-space: nowrap;
 }
 
 .info2cd {
-    font-size: 12px;
-    padding: 0 0 0 5px;
-    background: rgba(250, 214, 137, 0.3);
-    color: #0F0F0F;
-    height: 33.33%;
-    overflow: hidden;
+  font-size: 12px;
+  padding: 0 0 0 5px;
+  background: rgba(250, 214, 137, 0.3);
+  color: #0F0F0F;
+  height: 33.33%;
+  overflow: hidden;
 }
 
 .info1cb {
-    font-size: 12px;
-    background: #2F2F2F;
-    color: white;
-    height: 33.33%;
-    width: 100%;
-    padding: 0 0 0 5px;
-    overflow: hidden;
+  font-size: 12px;
+  background: #2F2F2F;
+  color: white;
+  height: 33.33%;
+  width: 100%;
+  padding: 0 0 0 5px;
+  overflow: hidden;
 }
 
 .info1cbd {
-    height: 66.66%;
-    width: 100%;
-    padding: 0 0 0 5px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  height: 66.66%;
+  width: 100%;
+  padding: 0 0 0 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.microsoftStyleInput {
-    border: 1px solid #ccc; /* 边框颜色较浅，看起来更加精致 */
-    padding: 5px 10px; /* 内边距，让文字不会紧贴边缘 */
-    border-radius: 4px; /* 轻微的圆角效果，微软设计中常见 */
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1); /* 内阴影，增加深度感 */
-    outline: none; /* 点击时不显示默认的蓝色轮廓 */
-    transition: border-color 0.2s, box-shadow 0.2s; /* 过渡效果，提升交互体验 */
-}
+@media (max-width: 640px) {
+  .page {
+    padding: 14px 12px 36px;
+  }
 
-.microsoftStyleInput:focus {
-    border-color: #0078D7; /* 聚焦时边框颜色变为微软蓝 */
-    box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.25); /* 聚焦时添加更明显的阴影，增强视觉反馈 */
-}
-
-.userCard{
-    padding: 10px;
-    border-radius: 5px;
-    margin: 15px 10px 0 10px;
-
-}
-
-.userCardFl{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-}
-
-.msb {
-    background-color: #0078D7; /* 微软蓝 */
-    color: #ffffff; /* 文字颜色白色 */
-    border: none; /* 无边框 */
-    padding: 5px 10px; /* 内边距 */
-    border-radius: 4px; /* 轻微的圆角 */
-    cursor: pointer; /* 鼠标悬停时显示手形指针 */
-    transition: background-color 0.2s, box-shadow 0.2s; /* 过渡效果 */
-}
-
-.msb:hover {
-    background-color: #005a9e; /* 鼠标悬停时的背景色 */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* 悬停时添加阴影 */
-}
-
-.msb:active {
-    background-color: #004880; /* 鼠标点击时的背景色 */
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); /* 点击时的内阴影，增加按下效果 */
-}
-
-.msb:focus {
-    outline: none; /* 焦点时去掉轮廓线 */
-    box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.5); /* 焦点时添加外阴影，以增强视觉反馈 */
-}
-
-.inputDescText{
-    font-size: 150%;
-    margin: 0 0 5px 0;
+  .day {
+    padding: 12px;
+  }
 }

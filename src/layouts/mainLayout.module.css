@@ -1,68 +1,110 @@
-.out{
-    height: calc(100vh - var(--vh-offset, 0px));
-    display: flex;
-    flex-flow: column;
-    background: #f0f0f0;
+.out {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* 与博客一致的柔和雾蓝灰多层渐变底色 */
+  background:
+    radial-gradient(95% 80% at 16% 10%, rgba(242, 247, 253, 0.85) 0%, rgba(242, 247, 253, 0) 60%),
+    radial-gradient(85% 75% at 86% 18%, rgba(196, 213, 234, 0.58) 0%, rgba(196, 213, 234, 0) 62%),
+    radial-gradient(90% 85% at 72% 90%, rgba(164, 186, 214, 0.48) 0%, rgba(164, 186, 214, 0) 64%),
+    linear-gradient(150deg, #dde6f2 0%, #cddae9 48%, #bccce0 100%);
+  overflow: hidden;
 }
 
-.mainarea{
-    flex: 1;
-    overflow: auto;
-    display: flex;
-    flex-flow: column;
+.topBar {
+  height: 54px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  z-index: 20;
 }
 
-.bottom{
-    height: 60px;
-    backdrop-filter: blur(3px);
-    background: rgba(255,255,255,0.05);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.topBarInner {
+  max-width: 1460px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.tag{
-    height: 50px;
-    width: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 5px;
-    cursor:pointer;
-    margin: 0 3px 0 3px;
-    position: relative;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  user-select: none;
 }
 
-.tagImg{
-    height: 40px;
-    width: 40px;
+.brandIcon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  filter: drop-shadow(0 2px 5px rgba(70, 64, 222, 0.28));
 }
 
-.tag:hover{
-    background: rgba(255,255,255,0.15);
-    .tagTitle{
-        opacity: 1;
-    }
+.brandIcon svg {
+  width: 24px;
+  height: 24px;
 }
 
-.tagActive{
-    background: rgba(255,255,255,0.1);
+.brandName {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--apple-text-primary);
 }
 
-.tagTitle{
-    opacity: 0;
-    transition: opacity 0.33s;
-    position: absolute;
-    left: 0;
-    top: -35px;
-    height: 35px;
-    max-width: 300px;
-    white-space: nowrap;
-    background: rgba(255,255,255,0.8);
-    padding: 5px 10px;
-    box-sizing: border-box;
-    text-overflow: ellipsis;
-    border-radius: 5px;
-    overflow: hidden;
-    backdrop-filter: blur(5px);
+.navSwitch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  box-shadow: inset 0 0.5px 1px rgba(15, 23, 42, 0.06);
+}
+
+.navPill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--apple-text-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.navPill:hover {
+  color: var(--apple-text-primary);
+}
+
+.navPillActive {
+  background: #ffffff;
+  color: var(--apple-text-primary);
+  font-weight: 600;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.1),
+    0 0 0 0.5px rgba(15, 23, 42, 0.05);
+}
+
+.mainarea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 640px) {
+  .topBarInner {
+    padding: 0 14px;
+  }
+
+  .navPill {
+    padding: 5px 11px;
+    font-size: 12.5px;
+  }
 }

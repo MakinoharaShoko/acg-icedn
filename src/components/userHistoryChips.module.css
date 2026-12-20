@@ -1,0 +1,78 @@
+.historyRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--apple-text-tertiary);
+  user-select: none;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.055);
+  border: 0.5px solid rgba(15, 23, 42, 0.07);
+  color: var(--apple-text-primary);
+  overflow: hidden;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.chip:hover {
+  background: rgba(15, 23, 42, 0.09);
+}
+
+.chipActive {
+  background: #2c2c2e;
+  border-color: #2c2c2e;
+  color: #ffffff;
+}
+
+.chipActive:hover {
+  background: #2c2c2e;
+}
+
+.chipMain {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 0 6px 0 11px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.chipRemove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.45;
+  width: 22px;
+  height: 100%;
+  padding: 0 5px 0 0;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.12s ease;
+}
+
+.chipRemove:hover {
+  opacity: 0.95;
+}
