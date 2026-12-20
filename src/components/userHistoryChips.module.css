@@ -2,11 +2,11 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--apple-text-tertiary);
   user-select: none;
@@ -16,19 +16,19 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  height: 28px;
+  height: 24px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.055);
   border: 0.5px solid rgba(15, 23, 42, 0.07);
   color: var(--apple-text-primary);
   overflow: hidden;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  transition: background-color 0.14s ease;
 }
 
 .chip:hover {
@@ -49,9 +49,9 @@
   border: none;
   background: transparent;
   color: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  padding: 0 6px 0 11px;
+  padding: 0 5px 0 9px;
   height: 100%;
   cursor: pointer;
 }
@@ -61,10 +61,10 @@
   background: transparent;
   color: inherit;
   opacity: 0.45;
-  width: 22px;
+  width: 20px;
   height: 100%;
-  padding: 0 5px 0 0;
-  font-size: 13px;
+  padding: 0 4px 0 0;
+  font-size: 12.5px;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;

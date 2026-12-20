@@ -1,26 +1,21 @@
 .page {
   width: 100%;
-  max-width: 1460px;
-  margin: 0 auto;
-  padding: 20px 24px 56px;
+  padding: 10px 12px 32px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 10px;
 }
 
 .headerCard {
-  padding: 20px 22px;
-  border-radius: 20px;
+  padding: 8px 12px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  box-shadow:
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.92),
-    0 14px 36px rgba(15, 23, 42, 0.08),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.09);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .headerTop {
@@ -28,42 +23,41 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
 }
 
 .titleGroup {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .pageTitle {
   margin: 0;
-  font-size: 26px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--apple-text-primary);
-  line-height: 1.2;
 }
 
 .userMeta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .userHandle {
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #2c2c2e;
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.06);
 }
 
 .countText {
-  font-size: 13px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--apple-text-tertiary);
 }
@@ -71,23 +65,21 @@
 .searchForm {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .searchInput {
-  width: 220px;
-  height: 36px;
-  padding: 0 14px;
+  width: 196px;
+  height: 30px;
+  padding: 0 11px;
   border: none;
   outline: none;
   border-radius: 999px;
-  background: rgba(242, 242, 247, 0.88);
-  box-shadow:
-    inset 0 0.5px 1px rgba(15, 23, 42, 0.06),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
-  font-size: 13px;
+  background: rgba(242, 242, 247, 0.9);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.09);
+  font-size: 12.5px;
   color: var(--apple-text-primary);
-  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .searchInput::placeholder {
@@ -97,29 +89,25 @@
 .searchInput:focus {
   background: #ffffff;
   box-shadow:
-    0 0 0 3px rgba(0, 113, 227, 0.18),
+    0 0 0 2.5px rgba(0, 113, 227, 0.18),
     0 0 0 0.5px rgba(0, 113, 227, 0.45);
 }
 
 .searchBtn {
-  height: 36px;
-  padding: 0 18px;
+  height: 30px;
+  padding: 0 14px;
   border: none;
   border-radius: 999px;
   background: #1d1d1f;
   color: #ffffff;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.14s ease, opacity 0.15s ease;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
 }
 
 .searchBtn:hover:not(:disabled) {
   background: #333336;
-}
-
-.searchBtn:active:not(:disabled) {
-  transform: scale(0.97);
 }
 
 .searchBtn:disabled {
@@ -128,108 +116,104 @@
 }
 
 .stateCard {
-  padding: 72px 24px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  box-shadow:
-    0 12px 32px rgba(15, 23, 42, 0.06),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  padding: 48px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.08);
   text-align: center;
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--apple-text-secondary);
 }
 
+/* 回归原版高密度并排流式星期看板：各星期按内容自适应宽度并肩排布 */
 .sections {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .daySection {
-  padding: 20px 22px 24px;
-  border-radius: 20px;
+  padding: 10px 12px 12px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: saturate(180%) blur(22px);
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
-  box-shadow:
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.92),
-    0 14px 36px rgba(15, 23, 42, 0.07),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  max-width: 100%;
 }
 
 .daySectionToday {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   box-shadow:
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.96),
-    0 16px 40px rgba(0, 113, 227, 0.1),
-    0 0 0 1px rgba(0, 113, 227, 0.22);
+    0 6px 20px rgba(0, 113, 227, 0.1),
+    0 0 0 1px rgba(0, 113, 227, 0.28);
 }
 
 .dayHeader {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 16px;
+  gap: 7px;
+  margin-bottom: 9px;
 }
 
 .dayDot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .dayTitle {
   margin: 0;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--apple-text-primary);
 }
 
 .todayPill {
-  padding: 2px 9px;
+  padding: 1px 7px;
   border-radius: 999px;
   background: #0071e3;
   color: #ffffff;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 .dayCount {
   margin-left: auto;
-  font-size: 12.5px;
+  padding-left: 8px;
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: var(--apple-text-tertiary);
 }
 
 .cardGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(186px, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-/* Apple TV 风格海报卡片：完整封面 + 悬浮玻璃进度徽章 + 底部渐隐暗幕信息 */
+/* 紧凑现代海报卡：一屏可览更多番剧，同时保持高清封面与清晰进度 */
 .card {
   position: relative;
   display: block;
-  aspect-ratio: 3 / 4.25;
-  border-radius: 15px;
+  width: 156px;
+  height: 222px;
+  border-radius: 10px;
   overflow: hidden;
   background: #1c1c1e;
   box-shadow:
-    0 8px 22px rgba(15, 23, 42, 0.14),
-    0 0 0 0.5px rgba(15, 23, 42, 0.12);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    0 4px 12px rgba(15, 23, 42, 0.12),
+    0 0 0 0.5px rgba(15, 23, 42, 0.1);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow:
-    0 18px 36px rgba(15, 23, 42, 0.22),
+    0 10px 22px rgba(15, 23, 42, 0.2),
     0 0 0 0.5px rgba(15, 23, 42, 0.14);
 }
 
@@ -239,28 +223,26 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card:hover .poster {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 9px;
+  top: 7px;
+  right: 7px;
+  padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(20, 22, 28, 0.62);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.25);
+  background: rgba(20, 22, 28, 0.66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #ffffff;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
 }
 
 .cardOverlay {
@@ -268,25 +250,24 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 40px 12px 12px;
+  padding: 32px 9px 9px;
   background: linear-gradient(
     to top,
     rgba(12, 16, 26, 0.92) 0%,
-    rgba(12, 16, 26, 0.64) 55%,
+    rgba(12, 16, 26, 0.62) 56%,
     rgba(12, 16, 26, 0) 100%
   );
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .cardTitle {
   margin: 0;
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -295,8 +276,8 @@
 
 .cardSub {
   margin: 0;
-  font-size: 11.5px;
-  line-height: 1.35;
+  font-size: 10.5px;
+  line-height: 1.3;
   color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   overflow: hidden;
@@ -304,11 +285,11 @@
 }
 
 .progressTrack {
-  margin-top: 6px;
-  height: 3px;
+  margin-top: 5px;
+  height: 2.5px;
   width: 100%;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.26);
   overflow: hidden;
 }
 
@@ -320,13 +301,22 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 14px 12px 40px;
+    padding: 8px 8px 24px;
   }
 
-  .headerCard,
   .daySection {
-    padding: 16px;
-    border-radius: 16px;
+    width: 100%;
+  }
+
+  .cardGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4.25;
   }
 
   .searchForm {
@@ -336,10 +326,5 @@
   .searchInput {
     flex: 1;
     width: auto;
-  }
-
-  .cardGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
   }
 }

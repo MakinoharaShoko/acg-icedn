@@ -12,6 +12,7 @@ export default function Index() {
   const {navigate} = useAppRoute();
   const [userName, setUserName] = useState('');
   const [historyUsers, setHistoryUsers] = useState<string[]>([]);
+  const [flippedId, setFlippedId] = useState<number | null>(null);
 
   useEffect(() => {
     document.title = 'ICEDN-ACG';
@@ -130,14 +131,15 @@ export default function Index() {
           <div className={s.info1cb}>
             {anime.name}
           </div>
-          <div className={s.info1cbd} onClick={(e) => e.stopPropagation()}>
-            <a href={anime.url} target={'_blank'} rel="noreferrer">
+          <div className={s.info1cbd}>
+            <a href={anime.url} target={'_blank'} rel="noreferrer" onClick={(e) => e.stopPropagation()}>
               <Button onClick={() => {}}>Bangumi</Button>
             </a>
             <a
               href={`https://mikanani.me/Home/Search?searchstr=${anime.name_cn !== '' ? anime.name_cn : anime.name}`}
               target={'_blank'}
               rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
             >
               <Button onClick={() => {}}>Mikan</Button>
             </a>
@@ -145,7 +147,16 @@ export default function Index() {
         </div>
       );
 
-      return <FlipCard key={anime.id} front={front} back={back}/>;
+      const cardId = anime.id ?? null;
+      return (
+        <FlipCard
+          key={anime.id}
+          front={front}
+          back={back}
+          isFlipped={cardId !== null && flippedId === cardId}
+          onToggle={() => setFlippedId((prev) => (prev === cardId ? null : cardId))}
+        />
+      );
     });
 
     const accent = getWeekdayColor(weekday.weekday?.id ?? 1);

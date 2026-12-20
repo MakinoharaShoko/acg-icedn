@@ -1,64 +1,55 @@
 .page {
   width: 100%;
-  max-width: 1460px;
-  margin: 0 auto;
-  padding: 20px 24px 48px;
+  padding: 10px 12px 28px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 10px;
 }
 
-/* 顶部个人追番查询玻璃卡片 */
+/* 单行紧凑追番入口条，与历史胶囊自然并排 */
 .userCard {
-  padding: 18px 20px;
-  border-radius: 18px;
+  padding: 8px 12px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: saturate(180%) blur(22px);
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
-  box-shadow:
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.92),
-    0 12px 32px rgba(15, 23, 42, 0.08),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.09);
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
 }
 
 .userCardFl {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .inputWrap {
-  flex: 1;
-  min-width: 220px;
-  max-width: 380px;
-  height: 38px;
-  padding: 0 13px;
+  width: 240px;
+  height: 30px;
+  padding: 0 10px;
   border-radius: 999px;
-  background: rgba(242, 242, 247, 0.85);
-  box-shadow:
-    inset 0 0.5px 1px rgba(15, 23, 42, 0.06),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  background: rgba(242, 242, 247, 0.9);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.09);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   color: var(--apple-text-tertiary);
-  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .inputWrap:focus-within {
   background: #ffffff;
   box-shadow:
-    0 0 0 3px rgba(0, 113, 227, 0.18),
+    0 0 0 2.5px rgba(0, 113, 227, 0.18),
     0 0 0 0.5px rgba(0, 113, 227, 0.45);
 }
 
 .inputIcon {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
 }
 
@@ -68,7 +59,7 @@
   border: none;
   outline: none;
   background: transparent;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--apple-text-primary);
 }
 
@@ -77,84 +68,75 @@
 }
 
 .submitBtn {
-  height: 38px;
-  padding: 0 20px;
+  height: 30px;
+  padding: 0 14px;
   border: none;
   border-radius: 999px;
   background: #1d1d1f;
   color: #ffffff;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.14s ease, opacity 0.15s ease;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
 }
 
 .submitBtn:hover:not(:disabled) {
   background: #333336;
 }
 
-.submitBtn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
 .submitBtn:disabled {
-  opacity: 0.38;
+  opacity: 0.36;
   cursor: not-allowed;
 }
 
 .loadingState {
-  padding: 64px 20px;
+  padding: 48px 16px;
   text-align: center;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--apple-text-secondary);
 }
 
 .daysList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 
-/* 现代圆角玻璃星期分组容器，稳妥衬托原味航空管制风格番剧卡片 */
+/* 精简单层星期分组容器，最大程度保留屏幕空间给航空管制卡片 */
 .day {
-  padding: 16px 18px 18px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  box-shadow:
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.9),
-    0 12px 32px rgba(15, 23, 42, 0.07),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  padding: 8px 10px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.08);
 }
 
 .dayHeader {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 12px;
-  padding: 0 4px;
+  gap: 7px;
+  padding: 0 4px 6px;
 }
 
 .dayDot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
 }
 
 .dayText {
   margin: 0;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--apple-text-primary);
 }
 
 .dayCount {
-  margin-left: auto;
-  font-size: 12.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--apple-text-tertiary);
 }
@@ -162,10 +144,8 @@
 .animes {
   display: flex;
   flex-wrap: wrap;
-  padding: 10px 8px 12px;
-  background: rgba(255, 255, 255, 0.55);
-  border-top: 2px solid transparent;
-  border-radius: 12px;
+  padding-top: 4px;
+  border-top: 1.5px solid transparent;
 }
 
 /* 以下严格保留原有航空管制进程单风格番剧卡片样式 */
@@ -242,10 +222,15 @@
 
 @media (max-width: 640px) {
   .page {
-    padding: 14px 12px 36px;
+    padding: 8px 8px 24px;
   }
 
-  .day {
-    padding: 12px;
+  .userCardFl {
+    width: 100%;
+  }
+
+  .inputWrap {
+    flex: 1;
+    width: auto;
   }
 }

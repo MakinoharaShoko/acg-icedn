@@ -1,33 +1,36 @@
 import React, {useState} from 'react';
 
-
-// 定义接受的属性类型
 interface FlipCardProps {
-    front: React.ReactNode;
-    back: React.ReactNode;
+  front: React.ReactNode;
+  back: React.ReactNode;
+  isFlipped?: boolean;
+  onToggle?: () => void;
 }
 
-// FlipCard 组件
-const FlipCard: React.FC<FlipCardProps> = ({front, back}) => {
-    const [isFlipped, setIsFlipped] = useState(false); // 维护翻面状态
+const FlipCard: React.FC<FlipCardProps> = ({front, back, isFlipped, onToggle}) => {
+  const [innerFlipped, setInnerFlipped] = useState(false);
+  const flipped = isFlipped ?? innerFlipped;
 
-    // 处理点击事件，切换翻面状态
-    const handleClick = () => {
-        setIsFlipped(!isFlipped);
-    };
+  const handleClick = () => {
+    if (onToggle) {
+      onToggle();
+    } else {
+      setInnerFlipped((prev) => !prev);
+    }
+  };
 
-    return (
-        <div className="flip-card" onClick={handleClick}>
-            <div className={`flip-card-inner ${isFlipped ? 'flipped' : ''}`}>
-                <div className="flip-card-front">
-                    {front}
-                </div>
-                <div className="flip-card-back">
-                    {back}
-                </div>
-            </div>
+  return (
+    <div className="flip-card" onClick={handleClick}>
+      <div className={`flip-card-inner ${flipped ? 'flipped' : ''}`}>
+        <div className="flip-card-front">
+          {front}
         </div>
-    );
+        <div className="flip-card-back">
+          {back}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default FlipCard;
